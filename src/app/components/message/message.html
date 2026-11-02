@@ -17,6 +17,10 @@
         [formField]="form.message"
     ></textarea>
     <button class="message-submit" type="submit" [disabled]="disabled()">
-        Enviar
+        @if (form().submitting()) {
+            Enviando...
+        } @else {
+            Enviar
+        }
     </button>
 </form>
