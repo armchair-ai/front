@@ -1,3 +1,6 @@
 <div class="step-icon-circle" [style.background]="background()">
-    <mat-icon class="step-icon-symbol">{{ icon() }}</mat-icon>
+    <mat-icon
+        class="step-icon-symbol"
+        [class]="status()"
+    >{{ icon() }}</mat-icon>
 </div>

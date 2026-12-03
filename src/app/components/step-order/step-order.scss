@@ -77,6 +77,6 @@
     }
 }
 
-:host-context(.disabled) {
-    filter: var(--step-disabled-filter);
+:host-context(.pending) {
+    filter: var(--step-pending-filter);
 }

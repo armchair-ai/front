@@ -16,13 +16,17 @@ import { StepIcon } from '../step-icon/step-icon'
     host: {
         '[class.left]': "direction() === 'left'",
         '[class.right]': "direction() === 'right'",
-        '[class.disabled]': "disabled()",
+        '[class]': "status()",
     },
 })
 export class Step {
     readonly color = input.required<string>()
     readonly order = input.required<number>()
-    readonly icon = input.required<string>()
     readonly direction = input<'right' | 'left'>('right')
-    readonly disabled = input<boolean>(false)
+    readonly status = input<
+        'pending' |
+        'running' |
+        'completed' |
+        'failed'
+    >('pending')
 }

@@ -7,8 +7,8 @@
     width: var(--step-icon-width);
 }
 
-:host-context(.disabled) {
-    filter: var(--step-disabled-filter);
+:host-context(.pending) {
+    filter: var(--step-pending-filter);
 }
 
 .step-icon-circle {
@@ -26,4 +26,18 @@
     width: 32px;
     height: 32px;
     user-select: none;
+
+    &.running {
+        animation: spin 1.2s linear infinite;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
 }
