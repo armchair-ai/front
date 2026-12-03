@@ -13,17 +13,12 @@ export class StepService {
     private readonly http = inject(HttpClient)
     private readonly apiBaseUrl = environment.apiUrl.replace(/\/$/, '')
     private readonly wsBaseUrl = this.apiBaseUrl.replace(/^http/, 'ws')
+    private socket: WebSocket | null = null
 
     private readonly _steps = signal<Map<number, Step>>(new Map())
     readonly steps = computed(() => Array.from(this._steps().values()))
 
-    private socket: WebSocket | null = null
-
-    getSteps(messageId: number): Observable<Step[]> {
-        return this.http.get<Step[]>(`${this.apiBaseUrl}/messages/${messageId}/steps`)
-    }
-
-    loadForMessage(messageId: number): void {
+    public loadForMessage(messageId: number): void {
         this.disconnect()
         this._steps.set(new Map())
 
@@ -38,7 +33,11 @@ export class StepService {
         })
     }
 
-    disconnect(): void {
+    private getSteps(messageId: number): Observable<Step[]> {
+        return this.http.get<Step[]>(`${this.apiBaseUrl}/messages/${messageId}/steps`)
+    }
+
+    public disconnect(): void {
         if (this.socket) {
             if (
                 this.socket.readyState === WebSocket.OPEN ||
@@ -51,10 +50,9 @@ export class StepService {
     }
 
     private connectWebSocket(messageId: number): void {
-        const socket = new WebSocket(`${this.wsBaseUrl}/ws/messages/${messageId}`)
-        this.socket = socket
+        this.socket = new WebSocket(`${this.wsBaseUrl}/ws/messages/${messageId}`)
 
-        socket.onmessage = (event: MessageEvent<string>) => {
+        this.socket.onmessage = (event: MessageEvent<string>) => {
             const data: StepStatusEvent = JSON.parse(event.data)
             this._steps.update((stepsMap) => {
                 const step = stepsMap.get(data.workflow_step_id)
@@ -67,14 +65,12 @@ export class StepService {
             })
         }
 
-        socket.onerror = (err) => {
+        this.socket.onerror = (err) => {
             console.error('Error en WebSocket de steps:', err)
         }
 
-        socket.onclose = () => {
-            if (this.socket === socket) {
-                this.socket = null
-            }
+        this.socket.onclose = () => {
+            this.socket = null
         }
     }
 }
