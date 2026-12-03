@@ -6,4 +6,5 @@ export interface StepStatusEvent {
     workflow_step_id: number
     status: StepStatus
     started_at: string | null
+    finished_at: string | null
 }

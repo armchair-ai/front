@@ -8,7 +8,7 @@ export const routes: Routes = [
         component: MessageShow,
     },
     {
-        path: ':orderId/messages',
+        path: 'orders/:orderId/messages',
         component: MessagesPage,
     },
 ]
