@@ -78,5 +78,19 @@
 }
 
 :host-context(.pending) {
-    filter: var(--step-pending-filter);
+    filter: drop-shadow(-1px -1px 0 #ffffff) var(--step-shadow) var(--step-pending-filter);
+}
+
+:host-context(.running) {
+    animation: running-pulse 2s ease-in-out infinite;
+}
+
+@keyframes running-pulse {
+    0%, 100% {
+        filter: drop-shadow(-1px -1px 0 #ffffff) var(--step-shadow) brightness(1);
+    }
+
+    50% {
+        filter: drop-shadow(-1px -1px 0 #ffffff) var(--step-shadow) brightness(1.12);
+    }
 }

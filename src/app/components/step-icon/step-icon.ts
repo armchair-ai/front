@@ -24,7 +24,7 @@ export class StepIcon {
         pending: 'schedule',
         running: 'sync',
         completed: 'check',
-        failed: 'error',
+        failed: 'priority_high',
     }
 
     readonly background = computed(() =>
